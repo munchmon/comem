@@ -1,0 +1,49 @@
+name: Bug report / 버그 제보
+description: Something doesn't work as expected / 잘 안 되는 것 알리기
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and Korean are both fine. 한국어와 영어 모두 괜찮습니다.
+
+        **Hide passwords and personal details in text and screenshots. / 글과 화면 사진에서 비밀번호와 개인정보는 가려 주세요.**
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / 무슨 일이 있었나요?
+      description: Also say what you expected. / 원래 어떻게 되어야 하는지도 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I reproduce it? / 어떻게 하면 다시 생기나요?
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: CoMem version / CoMem 버전
+      description: At the bottom of Settings / 설정 맨 아래
+      placeholder: 0.1.9
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options:
+        - Windows 11
+        - Windows 10
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App you copied from or pasted into / 복사하거나 붙여넣은 앱
+      placeholder: Word, Chrome, ...

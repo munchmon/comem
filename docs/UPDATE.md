@@ -13,7 +13,7 @@
 공개 키만 저장소에 있다. **비밀 키와 그 비밀번호는 저장소에도 서버에도 올리지 않는다.**
 키를 잃어버리거나 바꾸면 이미 설치된 앱은 더 이상 업데이트되지 않는다 (손으로 새로 설치해야 함).
 
-직접 빌드해서 배포하려면 자기 키를 만들고 `pubkey`와 `endpoints`를 바꾼다:
+혼자 쓸 앱을 빌드할 때는 키가 필요 없다 ([BUILD.ko.md](BUILD.ko.md)). 자기 버전을 배포하려면 자기 키를 만들고 `pubkey`와 `endpoints`를 바꾼다:
 
 ```powershell
 npx tauri signer generate -w $HOME\.tauri\copymem-updater.key

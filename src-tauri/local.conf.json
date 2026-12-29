@@ -1,0 +1,12 @@
+{
+  "productName": "CoMem Local",
+  "identifier": "com.copymem.local",
+  "bundle": {
+    "createUpdaterArtifacts": false
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": []
+    }
+  }
+}

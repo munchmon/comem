@@ -29,10 +29,15 @@ src-tauri/src/
   ocr.rs   이미지 글자 인식: PaddleOCR(ONNX Runtime) → 실패하면 Windows.Media.Ocr. 모두 오프라인
 src-tauri/resources/ocr/  PaddleOCR 모델 (PP-OCRv5 mobile 검출 det.onnx + 한국어 인식 rec.onnx + dict.txt, Apache-2.0 — LICENSE.txt 함께 배포)
 src-tauri/redist/         ONNX Runtime이 쓰는 Visual C++ 런타임 DLL (저장소에 없음. scripts/redist.ps1이 Visual Studio에서 복사, 설치 시 copymem.exe 옆에 둠)
+README.md, README.ko.md   소개 (영어가 기본, 한국어는 .ko.md). 기능·단축키·설정이 바뀌면 두 언어를 함께 고친다
+docs/GUIDE.md             사용 안내서, docs/BUILD.md 직접 빌드 (둘 다 .ko.md와 짝)
+docs/demo/                README의 움직이는 데모 (scripts/demo/record.py로 실제 앱을 녹화)
+CHANGELOG.md, SECURITY.md 버전별 변경, 보안 제보 (한 파일에 영어·한국어)
 docs/UPDATE.md            자동 업데이트, 서명 키, latest.json, 배포 절차
 docs/FEEDBACK.md          익명 의견 보내기 (보내는 것, 받는 서버 server/feedback/)
 docs/SYNC.md              안드로이드 연동 설계 (아직 구현 전)
 scripts/redist.ps1        Visual C++ 런타임 DLL을 src-tauri/redist/로 복사 (dev/build 전에 한 번, release.ps1은 자동)
+src-tauri/local.conf.json 서명 키 없이 직접 빌드할 때 쓰는 설정 (이름·데이터 폴더가 다르고 자동 업데이트 없음)
 scripts/release.ps1       서명된 설치 파일 + latest.json 만들기
 scripts/third_party.py    THIRD_PARTY_NOTICES.md 다시 만들기 (의존성이 바뀌면 실행. 머리말은 scripts/third_party_header.md)
 THIRD_PARTY_NOTICES.md    오픈소스 라이선스 고지. 설치 폴더에 THIRD_PARTY_NOTICES.txt로 들어가고 설정 맨 아래 링크로 연다

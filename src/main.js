@@ -409,7 +409,7 @@ function renderOcr(item) {
   const copy = el("button", "tonal small");
   copy.append(icon("copy", 14), t("글자 복사"));
   copy.onclick = async () => {
-    flashCard(item.id);
+    flashCard(item.id, t("복사되었습니다"));
     await copyText(item.ocr);
   };
   panel.append(el("div", "ocr-text", item.ocr), copy);

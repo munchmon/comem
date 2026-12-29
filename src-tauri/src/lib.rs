@@ -697,6 +697,11 @@ async fn open_editor(app: AppHandle, id: i64) -> Result<(), String> {
         let _ = win.set_focus();
         return Ok(());
     }
+    let title = match ui_lang(&app) {
+        "ko" => "이미지 편집 · CoMem",
+        "ja" => "画像編集 · CoMem",
+        _ => "Edit image · CoMem",
+    };
     // 창은 떴는데 WebView2 준비가 실패하면 창이 바로 사라진다 (가끔 있는 일). 한 번 더 시도한다
     let mut last_err = String::new();
     for attempt in 0..2 {
@@ -704,7 +709,7 @@ async fn open_editor(app: AppHandle, id: i64) -> Result<(), String> {
             std::thread::sleep(std::time::Duration::from_millis(300)); // 비동기 작업 스레드라 UI는 안 멈춤
         }
         match tauri::WebviewWindowBuilder::new(&app, &label, tauri::WebviewUrl::App(format!("editor.html?id={id}").into()))
-            .title("이미지 편집 · CoMem")
+            .title(title)
             .inner_size(1100.0, 720.0)
             .min_inner_size(640.0, 480.0)
             .center()
