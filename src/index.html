@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CoMem</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 맨 위 가는 띠를 끌어서 창을 옮긴다 -->
+  <div class="drag-bar" data-tauri-drag-region title="끌어서 옮기기"></div>
+
+  <main id="home">
+    <header class="topbar">
+      <label class="search">
+        <span id="search-icon"></span>
+        <input id="search" type="text" placeholder="검색  ·  #태그  ·  앱 이름" autocomplete="off" spellcheck="false" />
+      </label>
+      <span id="ontop-btn"></span>
+      <span id="settings-btn"></span>
+      <span id="close-btn"></span>
+    </header>
+
+    <!-- 고정 / 이미지 / 링크 필터. 출처 앱은 검색창에서 이름으로 찾는다 -->
+    <nav id="chips" class="chips"></nav>
+
+    <ul id="list"></ul>
+    <p id="empty" hidden></p>
+
+    <!-- Shift·Ctrl을 누르고 있는 동안만 보이는 안내 -->
+    <div id="pick-hint" role="status" hidden><span></span></div>
+
+    <!-- 여러 개 선택했을 때만 나타나는 아래 막대 -->
+    <div id="selbar" hidden>
+      <div class="selbar-top">
+        <strong id="sel-count"></strong>
+        <button id="sel-save" class="text-btn" title="한 폴더에 글은 txt, 이미지는 png로 저장">저장</button>
+        <button id="sel-clear" class="text-btn">선택 해제</button>
+        <button id="sel-delete" class="text-btn danger">선택 삭제</button>
+      </div>
+      <div class="selbar-actions">
+        <button id="queue-btn" class="tonal"></button>
+        <div class="split">
+          <button id="merge-btn" class="filled"></button>
+          <select id="separator" title="항목 사이에 넣을 것">
+            <option value="&#10;">줄바꿈</option>
+            <option value=", ">쉼표</option>
+            <option value=" ">공백</option>
+            <option value="&#9;">탭</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 설정 -->
+  <section id="settings" hidden>
+    <header class="panel-head">
+      <span id="settings-back"></span>
+      <h1>설정</h1>
+      <span id="settings-close"></span>
+    </header>
+
+    <div class="panel-body">
+      <div class="group">
+        <div class="row">
+          <span class="row-icon" data-icon="keyboard"></span>
+          <div class="row-text"><b>열기 단축키</b><small id="hotkey-hint">눌러서 새 조합 입력</small></div>
+          <button id="hotkey" class="hotkey"></button>
+        </div>
+        <div class="row stack">
+          <div class="row-line">
+            <span class="row-icon" data-icon="mouse"></span>
+            <div class="row-text"><b>카드를 누르면</b><small>붙여넣을 창이 확실하지 않으면 복사만 합니다</small></div>
+          </div>
+          <div class="segmented" id="click-action">
+            <button data-value="paste">바로 붙여넣기</button>
+            <button data-value="copy">복사만</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="row stack">
+          <div class="row-line">
+            <span class="row-icon" data-icon="archive"></span>
+            <div class="row-text"><b>기록 보관 기간</b><small>고정한 항목은 항상 남습니다</small></div>
+            <button id="clear-history" class="text-btn danger">기록 전체 삭제</button>
+          </div>
+          <div class="segmented" id="retention">
+            <button data-value="7d">7일</button>
+            <button data-value="30d">30일</button>
+            <button data-value="90d">90일</button>
+            <button data-value="forever">계속</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="row stack">
+          <div class="row-line">
+            <span class="row-icon" data-icon="bell"></span>
+            <div class="row-text"><b>복사 알림</b><small>복사할 때마다 잠깐 뜨는 알림</small></div>
+            <input type="checkbox" id="toast-on" class="switch" title="알림 켜기/끄기" />
+          </div>
+          <div class="screen" id="toast-pos">
+            <button data-value="top-left" title="왼쪽 위"></button>
+            <button data-value="top-right" title="오른쪽 위"></button>
+            <button data-value="bottom-left" title="왼쪽 아래"></button>
+            <button data-value="bottom-right" title="오른쪽 아래"></button>
+          </div>
+          <div class="segmented" id="toast-seconds" title="알림이 떠 있는 시간">
+            <button data-value="2">2초</button>
+            <button data-value="4">4초</button>
+            <button data-value="7">7초</button>
+            <button data-value="10">10초</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="row">
+          <span class="row-icon" data-icon="palette"></span>
+          <div class="row-text"><b>색상</b></div>
+          <div class="accent-pick" id="accent">
+            <button data-value="light" title="파랑"></button>
+            <button data-value="dark" title="다크"></button>
+          </div>
+        </div>
+        <div class="row stack">
+          <div class="row-line">
+            <span class="row-icon" data-icon="languages"></span>
+            <div class="row-text"><b>언어</b></div>
+          </div>
+          <div class="segmented" id="lang">
+            <button data-value="auto">자동</button>
+            <button data-value="ko">한국어</button>
+            <button data-value="en">English</button>
+            <button data-value="ja">日本語</button>
+          </div>
+        </div>
+        <label class="row">
+          <span class="row-icon" data-icon="apps"></span>
+          <div class="row-text"><b>출처 앱 표시</b><small>어느 앱에서 복사했는지 카드에 표시</small></div>
+          <input type="checkbox" class="switch" data-setting="sourceApp" />
+        </label>
+        <label class="row">
+          <span class="row-icon" data-icon="globe"></span>
+          <div class="row-text"><b>링크 미리보기</b><small>제목을 가져오려고 해당 사이트에 접속합니다</small></div>
+          <input type="checkbox" class="switch" data-setting="linkPreview" />
+        </label>
+        <label class="row">
+          <span class="row-icon" data-icon="power"></span>
+          <div class="row-text"><b>시작 시 자동 실행</b></div>
+          <input type="checkbox" class="switch" data-setting="autostart" />
+        </label>
+      </div>
+
+      <div class="group">
+        <label class="row">
+          <span class="row-icon" data-icon="refresh"></span>
+          <div class="row-text"><b>자동 업데이트</b><small>새 버전이 나오면 알아서 설치</small></div>
+          <input type="checkbox" class="switch" data-setting="autoUpdate" />
+        </label>
+        <div class="row">
+          <span class="row-icon" data-icon="download"></span>
+          <div class="row-text"><b>업데이트</b><small id="update-status"></small></div>
+          <button id="update-btn" class="hotkey">업데이트 확인</button>
+        </div>
+      </div>
+
+      <div class="group keys">
+        <h2>단축키</h2>
+        <dl>
+          <dt><kbd>Space</kbd></dt><dd>여러 개 선택</dd>
+          <dt><kbd>Ctrl</kbd> + 클릭</dt><dd>하나씩 더 선택</dd>
+          <dt><kbd>Shift</kbd> + 클릭</dt><dd>범위 선택</dd>
+          <dt><kbd>Tab</kbd></dt><dd>필터 전환</dd>
+          <dt><kbd>Ctrl</kbd> <kbd>C</kbd></dt><dd>복사만</dd>
+          <dt><kbd>Ctrl</kbd> <kbd>T</kbd></dt><dd>태그</dd>
+          <dt><kbd>Ctrl</kbd> <kbd>D</kbd></dt><dd>삭제</dd>
+        </dl>
+      </div>
+
+      <!-- 익명 의견: 글만 보낸다 (이름·이메일·기기 정보 없음) -->
+      <div class="group">
+        <div class="row stack">
+          <div class="row-line">
+            <span class="row-icon" data-icon="mail"></span>
+            <div class="row-text"><b>의견 보내기</b><small>익명으로 글만 보내집니다</small></div>
+          </div>
+          <textarea id="feedback-text" class="feedback-text" rows="3" maxlength="100" placeholder="불편한 점, 바라는 기능 무엇이든 (100글자까지)"></textarea>
+          <button id="feedback-send" class="filled small feedback-send" disabled>보내기</button>
+        </div>
+      </div>
+
+      <p class="contact" id="app-version"></p>
+      <p class="contact"><button id="licenses" class="text-btn small-link">오픈소스 라이선스</button></p>
+    </div>
+  </section>
+
+  <datalist id="tag-options"></datalist>
+
+  <script src="mock.js"></script>
+  <script src="i18n.js"></script>
+  <script src="icons.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

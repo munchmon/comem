@@ -1,0 +1,37 @@
+# CoMem 익명 의견 받기 (docs/FEEDBACK.md)
+#
+# 호스트 포트를 열지 않는다. 앞단 리버스 프록시(nginx 등)가 같은 도커 네트워크에서
+# 컨테이너 이름(copymem-feedback)으로 부른다. PROXY_NETWORK에 그 네트워크 이름을 넣는다.
+services:
+  api:
+    image: python:3.12-alpine
+    container_name: copymem-feedback
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "2"
+    environment:
+      FB_DB: /data/feedback.db
+      FB_PORT: "8095"
+      TZ: Asia/Seoul
+    volumes:
+      - ./app.py:/app/app.py:ro
+      - fb_data:/data
+    command: ["python", "-u", "/app/app.py"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8095/health')"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+    networks:
+      - proxy
+
+volumes:
+  fb_data:
+
+networks:
+  proxy:
+    name: ${PROXY_NETWORK:?앞단 프록시의 도커 네트워크 이름이 필요합니다}
+    external: true

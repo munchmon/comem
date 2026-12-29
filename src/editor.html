@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>이미지 편집 · CoMem</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="editor.css" />
+</head>
+<body class="editor">
+  <header class="ed-top">
+    <div class="ed-history">
+      <span data-btn="undo"></span>
+      <span data-btn="redo"></span>
+    </div>
+    <div class="ed-right">
+      <button id="ocr-btn" class="tonal"></button>
+      <button id="save-btn" class="tonal"></button>
+      <button id="done-btn" class="filled"></button>
+    </div>
+  </header>
+
+  <div class="ed-main">
+    <div id="stage">
+      <div id="canvas-wrap">
+        <canvas id="base"></canvas>
+        <canvas id="overlay"></canvas>
+      </div>
+      <!-- 아래 가운데 도구 막대 -->
+      <nav class="toolbar">
+        <div class="tools" id="tools"></div>
+        <span class="tb-sep"></span>
+        <div class="colors" id="colors"></div>
+        <span class="tb-sep"></span>
+        <div class="sizes" id="sizes"></div>
+      </nav>
+
+      <!-- Ctrl+C 복사 안내 -->
+      <div id="notice" role="status" hidden></div>
+
+      <!-- 자르기 확인 -->
+      <div id="crop-bar" hidden>
+        <button id="crop-cancel" class="tonal small">취소</button>
+        <button id="crop-apply" class="filled small">자르기</button>
+      </div>
+    </div>
+
+    <!-- 글자 인식 결과 -->
+    <aside id="ocr-panel" hidden>
+      <header>
+        <b>인식한 글자</b>
+        <span data-btn="ocr-close"></span>
+      </header>
+      <textarea id="ocr-text" spellcheck="false"></textarea>
+      <button id="ocr-copy" class="filled"></button>
+    </aside>
+  </div>
+
+  <script src="mock.js"></script>
+  <script src="i18n.js"></script>
+  <script src="icons.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

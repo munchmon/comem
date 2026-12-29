@@ -1,0 +1,88 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CoMem",
+  "version": "0.1.9",
+  "identifier": "com.copymem.app",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "CoMem",
+        "width": 440,
+        "height": 720,
+        "visible": false,
+        "decorations": false,
+        "resizable": true,
+        "alwaysOnTop": false,
+        "skipTaskbar": false,
+        "focus": true,
+        "minWidth": 440,
+        "maxWidth": 440,
+        "minHeight": 400
+      },
+      {
+        "label": "toast",
+        "create": false,
+        "title": "CoMem 알림",
+        "url": "toast.html",
+        "width": 360,
+        "height": 150,
+        "visible": false,
+        "decorations": false,
+        "resizable": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false,
+        "focusable": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "resources/ocr/*": "resources/ocr/",
+      "../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.txt",
+      "redist/msvcp140.dll": "msvcp140.dll",
+      "redist/msvcp140_1.dll": "msvcp140_1.dll",
+      "redist/vcruntime140.dll": "vcruntime140.dll",
+      "redist/vcruntime140_1.dll": "vcruntime140_1.dll"
+    },
+    "windows": {
+      "wix": {
+        "language": "ko-KR"
+      },
+      "nsis": {
+        "languages": [
+          "Korean"
+        ]
+      }
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDUxNkMyQ0YxODcyRTVBNjkKUldScFdpNkg4U3hzVWNsZGNTVFZDZWlzaGpBSEpaZlF3OTZrU2lNU2JDMWlKa0JXOUVYV3Y5UGQK",
+      "endpoints": [
+        "https://bundle.munchmon.cloud/downloads/copymem/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

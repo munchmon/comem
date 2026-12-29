@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>CoMem 알림</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="toast.css" />
+</head>
+<body class="toast">
+  <header class="toast-head">
+    <span class="brand"><img src="logo.png" alt="" /><span class="wordmark" role="img" aria-label="CoMem"></span></span>
+    <!-- 떠 있는 알림 개수 (2개부터) -->
+    <span id="count" class="count" hidden></span>
+    <span class="spacer"></span>
+    <span id="open"></span>
+    <span id="close"></span>
+  </header>
+
+  <!-- 복사 알림 -->
+  <section id="copied">
+    <div id="preview"></div>
+    <div class="toast-tags">
+      <span id="tags" class="tags"></span>
+      <input id="tag-input" class="tag-input" list="tag-options" placeholder="태그 입력 후 Enter" />
+    </div>
+  </section>
+
+  <!-- 한 번에 붙여넣기: 합친 내용이 클립보드에 준비됨 -->
+  <section id="merged" hidden>
+    <div class="queue-line">
+      <b>한 번에 붙여넣기</b>
+      <span id="merged-count" class="queue-count"></span>
+    </div>
+    <div class="queue-next">
+      <span class="muted">붙여넣을 곳에서 <kbd>Ctrl</kbd>+<kbd>V</kbd></span>
+    </div>
+  </section>
+
+  <!-- 여러 개 선택 → 폴더에 저장 완료 -->
+  <section id="saved" hidden>
+    <p id="saved-line" class="saved-line"></p>
+    <button id="saved-open" class="tonal small"></button>
+  </section>
+
+  <!-- 순차 붙여넣기 진행 상태 -->
+  <section id="queue" hidden>
+    <div class="queue-line">
+      <b>순서대로 붙여넣기</b>
+      <span id="queue-count" class="queue-count"></span>
+      <button id="queue-stop" class="tonal small"></button>
+    </div>
+    <div class="queue-steps" id="queue-steps"></div>
+    <div class="queue-next">
+      <span class="muted"><kbd>Ctrl</kbd>+<kbd>V</kbd> →</span>
+      <span id="queue-next"></span>
+    </div>
+  </section>
+
+  <datalist id="tag-options"></datalist>
+  <div id="progress"></div>
+
+  <script src="mock.js"></script>
+  <script src="i18n.js"></script>
+  <script src="icons.js"></script>
+  <script src="toast.js"></script>
+</body>
+</html>

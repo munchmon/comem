@@ -1,0 +1,9 @@
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+*.zip
+
+# 서버 운영 메모 (공개 저장소에 올리지 않음)
+ops/
+# Visual C++ 런타임 DLL은 빌드할 때 scripts/redist.ps1이 복사한다
+src-tauri/redist/
